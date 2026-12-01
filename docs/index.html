@@ -26,7 +26,7 @@
     <li>Only trips that start <b>and</b> end at stations inside the Manhattan borough boundary (<a href="https://data.cityofnewyork.us/City-Government/Borough-Boundaries/gthc-hcne">NYC Open Data</a>).</li>
     <li>Labor Day (7 Sept) is excluded, which leaves 21 ordinary weekdays and 8 weekend days. Averages are per day of each type.</li>
     <li>Trips need a unique ride ID, a positive duration and valid station IDs and coordinates at both ends. Station IDs that differ only by a trailing zero (same name, within 2 m) are combined for the maps.</li>
-    <li>Data and processing: <a href="https://github.com/lsy0421/City-bike-Visual-Analysis/tree/main/manhattan-data"><code>manhattan-data/</code></a>. The same views, with code and findings, are in the Milestone 3 notebook <code>milestone3/team17-q1-q4.ipynb</code>.</li>
+    <li>Data and processing: <a href="https://github.com/lsy0421/City-bike-Visual-Analysis/tree/main/manhattan-data"><code>manhattan-data/</code></a>. This website is our primary deliverable. The same views, code and findings are also in the reproducible Jupyter notebook <a href="https://github.com/lsy0421/City-bike-Visual-Analysis/blob/main/milestone4/team17-m4.ipynb"><code>milestone4/team17-m4.ipynb</code></a>.</li>
   </ul>
   <details><summary>Exclusion audit</summary><div id="log"></div></details>
 
@@ -38,8 +38,29 @@
     <a href="q4.html"><b>Q4 Departure hotspots</b><span>How do departure hotspots change across morning, midday and evening, on weekdays and weekends?</span></a>
   </div>
   <p class="note">Each page states the question, shows the D3 visualization and the code that draws it, and describes what the visualization shows.</p>
+
+  <h2 id="ai-use">AI use</h2>
+  <p>We used two AI coding assistants. Every AI-generated change was reviewed by a team member before it was merged.</p>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>Tool</th><th>Model</th><th>Used by</th><th>What it helped with</th></tr></thead>
+      <tbody>
+        <tr><td>Codex (OpenAI)</td><td>not recorded</td><td>Xi Qiao</td><td>Manhattan data pipeline (processing, validation, documentation); D3 implementation of the Q1 and Q3 views; station-ID checks; first draft of the Milestone 3 notebook</td></tr>
+        <tr><td>Claude Code (Anthropic)</td><td>Claude Opus 5.5</td><td>Shiyu Liu</td><td>D3 implementation of the Q2 and Q4 views; this website; merging the notebook and web work; findings write-ups for Q2, Q4 and these pages; README and documentation edits</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><b>Work done by the team:</b> the research question and hypothesis; the scope (Manhattan, September 2026, Labor Day excluded, three-hour time windows); the visual-encoding design for each view; the choice of deliverable; and review and editing of all code and text.</p>
+  <p><b>How we verified AI-assisted work:</b></p>
+  <ul>
+    <li>The data pipeline runs automated checks (all five monthly files read, row counts, hourly shares summing to one, net-flow definition, disjoint time windows, reconciled exclusion counts; see the exclusion audit above).</li>
+    <li>Every number quoted in the findings was recomputed independently with pandas from the processed tables.</li>
+    <li>The notebook was executed end to end without errors.</li>
+    <li>Every view was checked in a browser: rendering, hover, sliders, station menus, and the browser console for errors.</li>
+    <li>This website and the notebook were cross-checked to show identical values.</li>
+  </ul>
 </main>
-<footer class="site">Source code: <a href="https://github.com/lsy0421/City-bike-Visual-Analysis">github.com/lsy0421/City-bike-Visual-Analysis</a></footer>
+<footer class="site">Source code: <a href="https://github.com/lsy0421/City-bike-Visual-Analysis">github.com/lsy0421/City-bike-Visual-Analysis</a> · <a href="#ai-use">AI use</a> · <a href="m3/index.html">Archived Milestone 3 version</a></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="js/common.js"></script>
 <script>

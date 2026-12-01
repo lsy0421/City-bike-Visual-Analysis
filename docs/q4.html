@@ -21,12 +21,11 @@
   <p class="note">Three-hour windows: morning [07:00, 10:00), midday [11:00, 14:00), evening [16:00, 19:00). Circle area shows the station's average departures per day within the window (divided by 21 or 8 days). All six maps share the same extent and symbol scale.</p>
 
   <h2>D3 visualization</h2>
-  <p class="note">Hover a station to see its name and daily average. The same station is outlined on all six maps.</p>
-  <div id="q4-chart"></div>
+  <p class="note">Click a station on any map, or choose it in the <b>Compare station</b> menu, to outline it on all six maps; the table below lists its departures per day in each window. Hover a circle for its name and value.</p>
+  <iframe class="view" id="q4-view" src="views/q4.html" title="Q4 interactive D3 view" loading="eager"></iframe>
 
-  <h3>Code (<code>js/q4.js</code>)</h3>
+  <h3>D3 code (<code>milestone4/q4.js</code>, the same file the notebook uses)</h3>
   <pre class="code" id="q4-code"></pre>
-  <details><summary>Show shared helpers (js/common.js)</summary><pre class="code" id="common-code"></pre></details>
 
   <h2>What the visualization shows</h2>
   <p><b>Weekday morning</b> (about 20,100 departures per day in the window): the biggest circles are at <b>transit hubs and job centers</b>. Park Ave &amp; E 42 St, next to Grand Central, is the busiest at 144.3 per day, followed by Pier 61 at Chelsea Piers (116.2), W 31 St &amp; 7 Ave near Penn Station (109.9), W 21 St &amp; 6 Ave and 9 Ave &amp; W 33 St (about 106 each). These are rides away from rail terminals for the last part of a commute.</p>
@@ -34,9 +33,8 @@
   <p><b>Weekend morning</b> is nearly empty (about 4,830 per day, a quarter of the weekday level), with no station above 32 per day. On <b>weekend midday and evening</b> (about 13,900 and 15,570 per day) the hotspots are <b>park and waterfront</b> stations: Pier 61 at Chelsea Piers on the Hudson River Greenway (114–129), Central Park S &amp; 6 Ave (107–114), Central Park W &amp; W 72 St and 10 Ave &amp; W 14 St by the High Line. Weekend midday has about the same volume as weekday midday, but it is centered on the parks and the Hudson waterfront rather than Midtown streets.</p>
   <p class="note"><b>Reading the view.</b> This view shows where departures are concentrated. Q3 separately shows the balance between arrivals and departures. Each window is three hours long, so circle sizes can be compared across panels.</p>
 </main>
-<footer class="site">Data: Citi Bike System Data, September 2026 · Borough boundary: NYC Open Data · Team 17 (Xi Qiao, Shiyu Liu)</footer>
+<footer class="site">Data: Citi Bike System Data, September 2026 · Borough boundary: NYC Open Data · Team 17 (Xi Qiao, Shiyu Liu) · <a href="index.html#ai-use">AI use</a> · <a href="m3/index.html">Archived Milestone 3 version</a></footer>
 <script src="js/common.js"></script>
-<script src="js/q4.js"></script>
-<script>CB.showCode("#q4-code", "js/q4.js"); CB.showCode("#common-code", "js/common.js");</script>
+<script>CB.fitFrame(document.getElementById("q4-view")); CB.showCode("#q4-code", "views/q4.js");</script>
 </body>
 </html>

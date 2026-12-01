@@ -21,12 +21,11 @@
   <p class="note">Each curve shows the share of a group's departures that start in each hour, so every curve sums to 100%. This lets the two groups be compared even though members make about six times as many weekday trips. Both panels use the same y-axis.</p>
 
   <h2>D3 visualization</h2>
-  <p class="note">Hover either panel to see the hourly share and the trip count behind it.</p>
-  <div id="q2-chart"></div>
+  <p class="note">Move across either panel or drag the <b>Compare hour</b> slider: the table below the chart compares all four lines at that hour (members and casual riders, weekday and weekend) with the trip count behind each share.</p>
+  <iframe class="view" id="q2-view" src="views/q2.html" title="Q2 interactive D3 view" loading="eager"></iframe>
 
-  <h3>Code (<code>js/q2.js</code>)</h3>
+  <h3>D3 code (<code>milestone4/q2.js</code>, the same file the notebook uses)</h3>
   <pre class="code" id="q2-code"></pre>
-  <details><summary>Show shared helpers (js/common.js)</summary><pre class="code" id="common-code"></pre></details>
 
   <h2>What the visualization shows</h2>
   <p><b>Members on weekdays</b> have the clearest commuting pattern. <b>20.5%</b> of their weekday departures start between 07:00 and 09:59 (8.8% in the 08:00 hour alone) and another 28% between 16:00 and 18:59, peaking at 11.0% at 17:00.</p>
@@ -35,9 +34,8 @@
   <p>The groups also change in size. Casual riders make <b>16% of Manhattan-internal trips on weekdays but 27% on weekends</b> (352,587 of 2,212,533 weekday trips vs. 147,056 of 543,922 weekend trips), which matches the expectation of more leisure and visitor riding on weekends.</p>
   <p class="note"><b>Reading the view.</b> Because each curve is normalized within its group, the chart compares when each group rides, not how many trips it makes. The trip counts are shown in the tooltip and in the panel headings.</p>
 </main>
-<footer class="site">Data: Citi Bike System Data, September 2026 · Team 17 (Xi Qiao, Shiyu Liu)</footer>
+<footer class="site">Data: Citi Bike System Data, September 2026 · Team 17 (Xi Qiao, Shiyu Liu) · <a href="index.html#ai-use">AI use</a> · <a href="m3/index.html">Archived Milestone 3 version</a></footer>
 <script src="js/common.js"></script>
-<script src="js/q2.js"></script>
-<script>CB.showCode("#q2-code", "js/q2.js"); CB.showCode("#common-code", "js/common.js");</script>
+<script>CB.fitFrame(document.getElementById("q2-view")); CB.showCode("#q2-code", "views/q2.js");</script>
 </body>
 </html>
