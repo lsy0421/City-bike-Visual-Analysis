@@ -1,17 +1,61 @@
 # City-bike-Visual-Analysis
 A Visual Analysis of Weekday–Weekend Hotspots and Flows in NYC Bike Share
 
-## Milestone 3 data
+## Visualizations
 
-Use the [September 2026 Manhattan data and processing instructions](manhattan-data/README.md) for Q1–Q4. Every included trip starts and ends within the Manhattan borough boundary. The earlier NYC-wide tables remain available in [processed/](processed/).
+### Web version (primary deliverable)
 
-## Milestone 3 notebook
+[Click here](https://lsy0421.github.io/City-bike-Visual-Analysis/) to see the web version. It needs no installation. Each page states one question (Q1–Q4), shows its interactive D3 view with the D3 code that draws it, and describes what the view shows.
 
-The [Q1–Q4 notebook](milestone3/team17-q1-q4.ipynb) states each question, shows its interactive D3 view and the D3 code, and describes what the view shows. See [how to run the notebook](milestone3/README.md).
+The web pages embed the same D3 views as the notebook (`milestone4/q1.js`–`q4.js`), so both versions have the same interactions: an hour slider and comparison table for Q1 and Q2, and a station menu and detail table for Q3 and Q4.
 
-## Web version
+### Jupyter notebook (reproducible version)
 
-[Click here](https://lsy0421.github.io/City-bike-Visual-Analysis/) to see the web version.
+[milestone4/team17-m4.ipynb](milestone4/team17-m4.ipynb) contains the same questions, views, code and findings. To run it, from the repository root with Python 3.12:
+
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate            # Windows: .venv\Scripts\activate
+python -m pip install -r milestone4/requirements.txt
+python -m jupyter lab milestone4/team17-m4.ipynb
+```
+
+Then select **Kernel → Restart Kernel and Run All Cells**. More detail: [milestone4/README.md](milestone4/README.md).
+
+### Rebuilding the web version
+
+The web views are generated from the notebook code. After changing `milestone4/`, run `python docs/build_data.py` (same environment as the notebook) and commit `docs/`. To preview locally: `python -m http.server 8000 --directory docs`, then open http://localhost:8000.
+
+## Data
+
+Q1–Q4 use the [September 2026 Manhattan data and processing instructions](manhattan-data/README.md). Every included trip starts and ends within the Manhattan borough boundary. The earlier NYC-wide tables remain available in [processed/](processed/).
+
+## Milestone history
+
+Each milestone's submission is kept unchanged in the repository. [milestones/README.md](milestones/README.md) lists what was submitted for each milestone and where it is:
+
+- **M1 proposal:** [milestones/m1.md](milestones/m1.md)
+- **M2 data processing and design notes:** [milestones/m2.md](milestones/m2.md)
+- **M3 first draft:** [milestones/m3.md](milestones/m3.md). The notebook is in [milestone3/](milestone3/), and the website as submitted is [archived online](https://lsy0421.github.io/City-bike-Visual-Analysis/m3/). The git tag `m3-submission` marks the exact M3 commit.
+- **M4 (current):** [milestones/m4.md](milestones/m4.md) lists the changes made in response to the M3 feedback.
+
+## AI use
+
+We used two AI coding assistants. Every AI-generated change was reviewed by a team member before it was merged.
+
+| Tool | Model | Used by | What it helped with |
+|---|---|---|---|
+| Codex (OpenAI) | not recorded | Xi Qiao | Manhattan data pipeline (`manhattan-data/`: processing, validation, documentation); D3 implementation of the Q1 and Q3 views; station-ID checks; first draft of the Milestone 3 notebook |
+| Claude Code (Anthropic) | Claude Opus 5.5 | Shiyu Liu | D3 implementation of the Q2 and Q4 views; the web version (`docs/`); merging the notebook and web work; findings write-ups for Q2 and Q4 and the web pages; README and documentation edits |
+
+**Work done by the team:** the research question and hypothesis; the scope (Manhattan, September 2026, Labor Day excluded, three-hour time windows); the visual-encoding design for each view ([Visualization_Design_Notes.md](Visualization_Design_Notes.md)); the choice of deliverable; and review and editing of all code and text.
+
+**How we verified AI-assisted work:**
+- The data pipeline runs automated checks ([validation.json](manhattan-data/data/processed/validation.json)): all five monthly files read, row counts, hourly shares summing to one, net-flow definition, disjoint time windows, and reconciled exclusion counts ([audit.json](manhattan-data/data/processed/audit.json)).
+- Every number quoted in the findings was recomputed independently with pandas from the processed CSV tables.
+- The notebook was executed end to end without errors.
+- Every view was checked in a browser: rendering, hover, sliders, station menus, and the browser console for errors.
+- The web version and the notebook were cross-checked to show identical values.
 
 ## Group Details
 
