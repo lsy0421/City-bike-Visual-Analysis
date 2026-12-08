@@ -13,14 +13,25 @@ const CB = (() => {
       .join("td").text(d => d);
   }
 
-  // Show the actual source file of a view inside a <pre>, so the page always displays the real code.
-  async function showCode(selector, url) {
-    const el = document.querySelector(selector);
-    try {
-      el.textContent = await (await fetch(url)).text();
-    } catch (e) {
-      el.textContent = `// Could not load ${url}: ${e}`;
+  // Load the source the first time a reader expands its disclosure.
+  function showCode(selector, url) {
+    const disclosure = document.querySelector(selector);
+    const code = disclosure.querySelector("pre code");
+    async function loadCode() {
+      if (!disclosure.open) return;
+      disclosure.removeEventListener("toggle", loadCode);
+      code.textContent = "Loading source code…";
+      try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        code.textContent = await response.text();
+      } catch (error) {
+        code.textContent = `Could not load the source code (${error.message}). Reopen this section to retry.`;
+        disclosure.addEventListener("toggle", loadCode);
+      }
     }
+    disclosure.addEventListener("toggle", loadCode);
+    if (disclosure.open) loadCode();
   }
 
   // Size an embedded view to its content (same-origin iframe), so it never shows an inner scrollbar.

@@ -5,7 +5,7 @@ A Visual Analysis of Weekday–Weekend Hotspots and Flows in NYC Bike Share
 
 ### Web version (primary deliverable)
 
-[Click here](https://lsy0421.github.io/City-bike-Visual-Analysis/) to see the web version. It needs no installation. Each page states one question (Q1–Q4), shows its interactive D3 view with the D3 code that draws it, and describes what the view shows.
+[Open the web version](https://lsy0421.github.io/City-bike-Visual-Analysis/). Each question page (Q1–Q4) presents the interactive D3 chart and its analysis, followed by expandable source code. The [findings page](docs/findings.html) summarizes the four comparisons.
 
 The web pages embed the same D3 views as the notebook (`milestone4/q1.js`–`q4.js`), so both versions have the same interactions: an hour slider and comparison table for Q1 and Q2, and a station menu and detail table for Q3 and Q4.
 
